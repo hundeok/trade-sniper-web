@@ -1,220 +1,66 @@
-'use client';
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import RetroShell from '@/components/RetroShell';
-import { useLang } from '@/lib/i18n';
+export const metadata: Metadata = {
+  title: "Terms of Use (EULA) | Trade Sniper",
+  description: "Trade Sniper Terms of Use, Auto-Renewable Subscription Terms, and Trading Risk Disclosure.",
+};
 
 export default function TermsPage() {
-  const { lang } = useLang();
-
   return (
-    <RetroShell titleText="TERMS_OF_SERVICE.txt" badgeText="LEGAL">
-      {lang === 'en' ? (
-        <>
-          <div className="doc-header doc-header-orange">
-            <h1>Terms of Service</h1>
-            <div className="doc-meta">
-              <div><strong>Service:</strong> TRADE SNIPER Applications (iOS, macOS, Android, Windows) &amp; Website</div>
-              <div><strong>Developer:</strong> Hundeok Cho · <strong>Contact:</strong> hundeok@naver.com</div>
-              <div><strong>Effective Date:</strong> December 4, 2026</div>
-            </div>
-          </div>
+    <main style={{ maxWidth: 820, margin: "0 auto", padding: "2rem 1.25rem 4rem", lineHeight: 1.75 }}>
+      <div style={{ marginBottom: "1.5rem", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+        <Link href="/" style={{ fontWeight: 700, textDecoration: "underline" }}>← TRADE SNIPER Home</Link>
+        <div style={{ display: "flex", gap: "1rem", fontSize: "0.9rem" }}>
+          <Link href="/privacy" style={{ textDecoration: "underline" }}>Privacy Policy</Link>
+          <Link href="/support" style={{ textDecoration: "underline" }}>Support</Link>
+        </div>
+      </div>
 
-          <div className="doc-callout doc-callout-warn">
-            <strong>Risk Disclosure:</strong> Cryptocurrency and derivatives futures trading involves substantial risk of
-            loss, including total loss of capital when using leverage. TRADE SNIPER is strictly a personal execution
-            interface utility and never provides financial advice.
-          </div>
+      <article style={{ background: "#ffffff", color: "#141820", border: "2px solid #111", padding: "2rem", boxShadow: "6px 6px 0 #111" }}>
+        <h1 style={{ fontSize: "1.8rem", fontWeight: 900, marginBottom: "0.4rem" }}>Terms of Use (EULA) / 이용약관</h1>
+        <p style={{ fontSize: "0.88rem", color: "#555", marginBottom: "1.8rem" }}>
+          Effective Date: December 4, 2026 · Contact: <a href="mailto:hundeok@naver.com" style={{ textDecoration: "underline" }}>hundeok@naver.com</a>
+        </p>
 
-          <section className="doc-section">
-            <h2>1. Nature of the Software (Non-Custodial Utility)</h2>
-            <p>
-              TRADE SNIPER is an independent, non-custodial client-side software utility that transmits user-initiated
-              order requests directly to third-party exchanges (such as Binance Futures and Bybit) via your own API keys.
-              TRADE SNIPER is <strong>not</strong> a cryptocurrency exchange, broker, custodian, wallet provider, or
-              investment advisor. We never hold, pool, transfer, or withdraw user funds.
-            </p>
-          </section>
+        <section style={{ marginBottom: "2rem" }}>
+          <h2 style={{ fontSize: "1.2rem", fontWeight: 800, borderBottom: "1px solid #ddd", paddingBottom: "0.35rem", marginBottom: "0.8rem" }}>
+            1. English — Utility Scope, Risk Disclosure &amp; Subscriptions
+          </h2>
+          <ul style={{ paddingLeft: "1.3rem", marginBottom: "0.8rem" }}>
+            <li><strong>Personal Execution Utility Only:</strong> Trade Sniper is a non-custodial order-entry utility tool connecting directly to your own exchange account via user-provided API keys. We do not hold funds, act as a broker, or execute autonomous algorithmic trades on your behalf.</li>
+            <li><strong>No Financial Advice &amp; High Risk Warning:</strong> Nothing in the App constitutes investment, financial, or legal advice. Leveraged futures and derivatives trading carries substantial risk of loss. You assume full responsibility for all orders placed, API permissions configured (always keep Withdrawal disabled), and trading outcomes.</li>
+            <li><strong>Auto-Renewable Subscriptions (Trade Sniper Pro):</strong>
+              <ul style={{ paddingLeft: "1.2rem", marginTop: "0.35rem" }}>
+                <li>Payment is charged to your Apple ID account at confirmation of purchase (or after any eligible free trial ends).</li>
+                <li>Subscriptions automatically renew unless canceled at least 24 hours before the end of the current billing period.</li>
+                <li>You can manage or cancel your subscription anytime in iOS Settings → Apple ID → Subscriptions.</li>
+                <li>Lifetime Pro is a one-time non-consumable purchase that unlocks Pro features permanently on your Apple ID.</li>
+              </ul>
+            </li>
+            <li><strong>Limitation of Liability:</strong> Exchange API outages, network latency, slippage, or market volatility are outside the developer&rsquo;s control. The App is provided &ldquo;AS IS&rdquo; without warranty of uninterrupted availability.</li>
+          </ul>
+        </section>
 
-          <section className="doc-section">
-            <h2>2. No Financial or Investment Advice</h2>
-            <p>
-              All presets, grid patterns (Spider-Net styles), indicators, charts, and analytical summaries generated by
-              TRADE SNIPER are provided solely for technical convenience and informational purposes. Nothing in the app
-              or on this website constitutes investment, financial, legal, or tax advice. You are solely responsible for
-              all trading decisions, position sizing, leverage choices, and resulting profits or losses.
-            </p>
-          </section>
-
-          <section className="doc-section">
-            <h2>3. API Key Security &amp; User Responsibility</h2>
-            <ul>
-              <li>
-                You must only connect API keys with <strong>Withdrawals disabled (OFF)</strong>. TRADE SNIPER never
-                requests or uses withdrawal permissions.
-              </li>
-              <li>
-                You are responsible for safeguarding your device, enabling IP restrictions where required by exchanges,
-                and configuring optional Face ID / device passcodes.
-              </li>
-              <li>
-                You agree to comply with the terms of service and local regulatory requirements applicable to Binance,
-                Bybit, or any other exchange you access.
-              </li>
-            </ul>
-          </section>
-
-          <section className="doc-section">
-            <h2>4. Subscriptions, Trials &amp; In-App Purchases</h2>
-            <p>
-              TRADE SNIPER offers a Free Tier (including unlimited DEMO paper trading and basic LIVE execution) and
-              optional paid <strong>TRADE SNIPER Pro</strong> plans (Monthly subscription, Yearly subscription with
-              optional free trial, and one-time Lifetime license):
-            </p>
-            <ul>
-              <li>
-                Payment is charged to your Apple ID or Google Play account upon confirmation of purchase.
-              </li>
-              <li>
-                Subscriptions automatically renew unless canceled at least <strong>24 hours</strong> before the end of
-                the current billing period.
-              </li>
-              <li>
-                You can manage or cancel your subscription anytime in your device&apos;s Apple App Store or Google Play
-                account settings.
-              </li>
-              <li>
-                Any unused portion of a free trial period is forfeited when purchasing a subscription, where applicable.
-              </li>
-              <li>
-                Refunds are handled exclusively under Apple App Store or Google Play refund policies.
-              </li>
-            </ul>
-          </section>
-
-          <section className="doc-section">
-            <h2>5. Limitation of Liability &amp; Third-Party Exchanges</h2>
-            <p>
-              TRADE SNIPER is provided &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; without warranties of any kind.
-              Because execution relies on third-party exchange infrastructure, internet connectivity, and market
-              liquidity, the developer shall not be liable for any direct, indirect, incidental, or consequential damages
-              arising from exchange API outages, rate limits, slippage, order rejections, latency, software bugs, or
-              market volatility.
-            </p>
-          </section>
-
-          <section className="doc-section">
-            <h2>6. Intellectual Property &amp; Modifications</h2>
-            <p>
-              All trademarks, branding, pixel artwork, source code, and UI designs of TRADE SNIPER belong to Hundeok Cho.
-              Binance and Bybit are trademarks of their respective owners; TRADE SNIPER is an independent third-party
-              client and is not affiliated with or endorsed by Binance or Bybit. We may update these Terms periodically,
-              and continued use constitutes acceptance of the revised Terms.
-            </p>
-            <p>
-              Questions? Contact:{' '}
-              <a href="mailto:hundeok@naver.com" style={{ color: '#000', fontWeight: 700 }}>
-                hundeok@naver.com
-              </a>
-            </p>
-          </section>
-        </>
-      ) : (
-        <>
-          <div className="doc-header doc-header-orange">
-            <h1>이용약관 (Terms of Service)</h1>
-            <div className="doc-meta">
-              <div><strong>대상 서비스:</strong> TRADE SNIPER 애플리케이션 (iOS, macOS, Android, Windows) 및 공식 웹사이트</div>
-              <div><strong>개발자:</strong> 조헌덕 (Hundeok Cho) · <strong>문의:</strong> hundeok@naver.com</div>
-              <div><strong>시행일:</strong> 2026년 12월 4일</div>
-            </div>
-          </div>
-
-          <div className="doc-callout doc-callout-warn">
-            <strong>투자 위험 고지:</strong> 암호화폐 및 파생상품 선물·레버리지 거래는 원금 전액 손실 가능성을 포함한
-            높은 위험을 수반합니다. TRADE SNIPER는 개인용 주문 실행 UI 유틸리티이며, 어떠한 투자 자문이나 수익 보장을
-            제공하지 않습니다.
-          </div>
-
-          <section className="doc-section">
-            <h2>1. 서비스의 성격 (비수탁 실행 유틸리티)</h2>
-            <p>
-              TRADE SNIPER는 사용자가 본인 명의의 거래소 API 키를 기기에 직접 연결하여 주문을 실행할 수 있도록 돕는
-              독립적인 비수탁(Non-custodial) 클라이언트 소프트웨어입니다. 본 서비스는 거래소, 브로커, 자산 수탁기관,
-              지갑 서비스 또는 투자자문사가 아니며, 사용자의 자금을 보관·송금·출금하지 않습니다.
-            </p>
-          </section>
-
-          <section className="doc-section">
-            <h2>2. 투자 자문 금지 및 자기 책임 원칙</h2>
-            <p>
-              앱과 웹사이트에서 제공되는 거미줄 프리셋, 5대 스타일, 차트 오버레이, 매매 분석 리포트 등은 순수한 기술적
-              편의 기능입니다. 모든 진입·청산·레버리지 설정 및 매매 판단과 그로 인한 손익은 전적으로 사용자 본인의
-              책임입니다.
-            </p>
-          </section>
-
-          <section className="doc-section">
-            <h2>3. API 키 보안 및 사용자 의무</h2>
-            <ul>
-              <li>
-                사용자는 반드시 <strong>출금(Withdrawals) 권한이 비활성화(OFF)</strong>된 API 키만 등록해야 합니다.
-                TRADE SNIPER는 출금 권한을 절대 요구하지 않습니다.
-              </li>
-              <li>
-                기기 보안 관리, 거래소 IP 제한 설정, Face ID 및 기기 암호 설정에 대한 책임은 사용자에게 있습니다.
-              </li>
-              <li>
-                사용자는 거주 국가의 관련 법령과 Binance, Bybit 등 이용 거래소의 약관을 준수할 책임이 있습니다.
-              </li>
-            </ul>
-          </section>
-
-          <section className="doc-section">
-            <h2>4. 유료 구독, 무료 체험 및 결제 정책</h2>
-            <p>
-              TRADE SNIPER는 무료 버전(DEMO 모의투자 무제한 + LIVE 기본 진입/청산)과 선택형 유료 플랜인{' '}
-              <strong>TRADE SNIPER Pro</strong>(월간 구독, 연간 구독 및 무료 체험, 평생 소장권)를 제공합니다:
-            </p>
-            <ul>
-              <li>결제는 구매 확인 시 사용자의 Apple ID 또는 Google Play 계정으로 청구됩니다.</li>
-              <li>
-                구독은 현재 이용 기간 만료 최소 <strong>24시간 전</strong>까지 해지하지 않으면 동일 조건으로 자동
-                갱신됩니다.
-              </li>
-              <li>
-                구독 관리 및 자동 갱신 해지는 언제든지 기기의 Apple App Store 또는 Google Play 계정 설정에서 직접
-                처리할 수 있습니다.
-              </li>
-              <li>무료 체험 기간 중 유료 구독을 구매하면 남은 무료 체험 기간은 소멸될 수 있습니다.</li>
-              <li>결제 취소 및 환불은 Apple App Store 및 Google Play의 공식 정책을 따릅니다.</li>
-            </ul>
-          </section>
-
-          <section className="doc-section">
-            <h2>5. 면책 조항 및 제3자 거래소 장애</h2>
-            <p>
-              본 소프트웨어는 &ldquo;있는 그대로(AS IS)&rdquo; 제공됩니다. 거래소 API 점검·변경, 레이트 리밋(호출 제한),
-              네트워크 지연, 호가 급변에 따른 슬리피지, 주문 거절 또는 시장 변동성으로 인해 발생하는 모든 직·간접적
-              손실에 대해 개발자는 법적 책임을 지지 않습니다.
-            </p>
-          </section>
-
-          <section className="doc-section">
-            <h2>6. 지식재산권 및 약관 변경</h2>
-            <p>
-              TRADE SNIPER의 브랜드, 픽셀 아트, 소스코드 및 UI 디자인의 권리는 개발자(Hundeok Cho)에게 있습니다.
-              Binance 및 Bybit는 각 사의 등록 상표이며, TRADE SNIPER는 해당 거래소들과 공식 제휴된 서비스가 아닌
-              독립 클라이언트입니다. 약관 변경 시 본 페이지에 공지합니다.
-            </p>
-            <p>
-              문의 이메일:{' '}
-              <a href="mailto:hundeok@naver.com" style={{ color: '#000', fontWeight: 700 }}>
-                hundeok@naver.com
-              </a>
-            </p>
-          </section>
-        </>
-      )}
-    </RetroShell>
+        <section>
+          <h2 style={{ fontSize: "1.2rem", fontWeight: 800, borderBottom: "1px solid #ddd", paddingBottom: "0.35rem", marginBottom: "0.8rem" }}>
+            2. 한국어 — 유틸리티 성격, 투자 위험 고지 및 구독 약관
+          </h2>
+          <ul style={{ paddingLeft: "1.3rem", marginBottom: "0.8rem" }}>
+            <li><strong>개인용 주문 보조 유틸리티:</strong> Trade Sniper는 사용자가 직접 발급한 API 키로 본인 거래소 계좌에 주문을 입력하도록 돕는 비수탁형(Non-custodial) 도구입니다. 개발자는 자금 보관·중개·자동 일임 매매를 수행하지 않습니다.</li>
+            <li><strong>투자 권유 아님 및 책임 고지:</strong> 본 앱은 어떠한 투자 자문이나 수익 보장을 제공하지 않습니다. 선물·레버리지 파생상품 거래는 원금 손실 위험이 크며, 모든 주문 실행·API 권한 설정(출금 권한 반드시 해제)·거래 손익에 대한 책임은 전적으로 사용자 본인에게 있습니다.</li>
+            <li><strong>자동 갱신 구독 (Trade Sniper Pro):</strong>
+              <ul style={{ paddingLeft: "1.2rem", marginTop: "0.35rem" }}>
+                <li>결제는 구매 확인 시(또는 무료 체험 기간 종료 시) 사용자의 Apple ID 계정으로 청구됩니다.</li>
+                <li>현재 구독 기간 종료 최소 24시간 전에 해지하지 않으면 구독이 자동으로 갱신됩니다.</li>
+                <li>구독 관리 및 해지는 언제든 iOS 설정 → Apple ID → 구독 메뉴에서 직접 할 수 있습니다.</li>
+                <li>평생 소장권(Lifetime)은 1회 결제로 Pro 기능을 영구 활성화하는 비소모성 상품입니다.</li>
+              </ul>
+            </li>
+            <li><strong>면책:</strong> 거래소 API 장애, 네트워크 지연, 슬리피지, 급격한 시세 변동으로 발생한 손실에 대해 개발자는 법적 책임을 지지 않습니다.</li>
+          </ul>
+        </section>
+      </article>
+    </main>
   );
 }
