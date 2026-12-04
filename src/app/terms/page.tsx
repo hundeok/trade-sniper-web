@@ -14,7 +14,7 @@ export default function TermsPage() {
             <h1>Terms of Service</h1>
             <div className="doc-meta">
               <div><strong>Service:</strong> TRADE SNIPER Applications (iOS, macOS, Android, Windows) &amp; Website</div>
-              <div><strong>Developer:</strong> Hundeok Cho · <strong>Contact:</strong> hundeok@naver.com</div>
+              <div><strong>Company:</strong> HDC COMPANY · <strong>Contact:</strong> hundeok@naver.com</div>
               <div><strong>Effective Date:</strong> December 4, 2026</div>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function TermsPage() {
           <section className="doc-section">
             <h2>6. Intellectual Property &amp; Modifications</h2>
             <p>
-              All trademarks, branding, pixel artwork, source code, and UI designs of TRADE SNIPER belong to Hundeok Cho.
+              All trademarks, branding, pixel artwork, source code, and UI designs of TRADE SNIPER belong to HDC COMPANY.
               Binance and Bybit are trademarks of their respective owners; TRADE SNIPER is an independent third-party
               client and is not affiliated with or endorsed by Binance or Bybit. We may update these Terms periodically,
               and continued use constitutes acceptance of the revised Terms.
@@ -124,7 +124,7 @@ export default function TermsPage() {
             <h1>이용약관 (Terms of Service)</h1>
             <div className="doc-meta">
               <div><strong>대상 서비스:</strong> TRADE SNIPER 애플리케이션 (iOS, macOS, Android, Windows) 및 공식 웹사이트</div>
-              <div><strong>개발자:</strong> 조헌덕 (Hundeok Cho) · <strong>문의:</strong> hundeok@naver.com</div>
+              <div><strong>운영사:</strong> HDC COMPANY · <strong>문의:</strong> hundeok@naver.com</div>
               <div><strong>시행일:</strong> 2026년 12월 4일</div>
             </div>
           </div>
@@ -202,7 +202,7 @@ export default function TermsPage() {
           <section className="doc-section">
             <h2>6. 지식재산권 및 약관 변경</h2>
             <p>
-              TRADE SNIPER의 브랜드, 픽셀 아트, 소스코드 및 UI 디자인의 권리는 개발자(Hundeok Cho)에게 있습니다.
+              TRADE SNIPER의 브랜드, 픽셀 아트, 소스코드 및 UI 디자인의 권리는 HDC COMPANY에 있습니다.
               Binance 및 Bybit는 각 사의 등록 상표이며, TRADE SNIPER는 해당 거래소들과 공식 제휴된 서비스가 아닌
               독립 클라이언트입니다. 약관 변경 시 본 페이지에 공지합니다.
             </p>

@@ -138,7 +138,7 @@ export default function RetroShell({
               <span>·</span>
               <a href="mailto:hundeok@naver.com">hundeok@naver.com</a>
             </div>
-            <p>TRADE SNIPER © 2026 HUNDEOK CHO. ALL RIGHTS RESERVED.</p>
+            <p>TRADE SNIPER © 2026 HDC COMPANY. ALL RIGHTS RESERVED.</p>
             <p style={{ marginTop: '4px', opacity: 0.72 }}>
               {lang === 'en'
                 ? 'NON-CUSTODIAL EXECUTION UTILITY. ZERO BACKEND SERVER. TRADE RESPONSIBLY.'

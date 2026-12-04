@@ -70,8 +70,8 @@ const jsonLd = {
     priceCurrency: "USD",
   },
   author: {
-    "@type": "Person",
-    name: "Hundeok Cho",
+    "@type": "Organization",
+    name: "HDC COMPANY",
     email: "hundeok@naver.com",
   },
 };

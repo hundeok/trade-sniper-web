@@ -14,7 +14,7 @@ export default function PrivacyPage() {
             <h1>Privacy Policy</h1>
             <div className="doc-meta">
               <div><strong>App / Service:</strong> TRADE SNIPER (iOS, macOS, Android, Windows &amp; Official Website)</div>
-              <div><strong>Developer:</strong> Hundeok Cho · <strong>Contact:</strong> hundeok@naver.com</div>
+              <div><strong>Company:</strong> HDC COMPANY · <strong>Contact:</strong> hundeok@naver.com</div>
               <div><strong>Effective Date:</strong> December 4, 2026</div>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function PrivacyPage() {
             <h1>개인정보 처리방침 (Privacy Policy)</h1>
             <div className="doc-meta">
               <div><strong>대상 서비스:</strong> TRADE SNIPER (iOS, macOS, Android, Windows 앱 및 공식 웹사이트)</div>
-              <div><strong>개발자:</strong> 조헌덕 (Hundeok Cho) · <strong>문의:</strong> hundeok@naver.com</div>
+              <div><strong>운영사:</strong> HDC COMPANY · <strong>문의:</strong> hundeok@naver.com</div>
               <div><strong>시행일:</strong> 2026년 12월 4일</div>
             </div>
           </div>
