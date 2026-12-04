@@ -1,370 +1,591 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import RetroShell from '@/components/RetroShell';
+import { useLang } from '@/lib/i18n';
 
-const t = {
+// ============================================================================
+// 🚀 스토어 출시 / 공개 배포 링크 (URL을 채우면 즉시 실제 링크로 전환됩니다)
+// ============================================================================
+const PLATFORM_LINKS = {
+  ios: '',     // 예: "https://apps.apple.com/app/id..."
+  android: '', // 예: "https://play.google.com/store/apps/details?id=..."
+  mac: '',     // 예: "/downloads/Trade_Sniper_macOS_Public.zip" (API 키 미포함 공개 빌드)
+  win: '',     // 예: "/downloads/Trade_Sniper_Windows.zip"
+};
+
+type PlatformKey = keyof typeof PLATFORM_LINKS;
+
+const copy = {
   en: {
-    statusEngine: 'SYSTEM: BINANCE & BYBIT FUTURES ENGINE LIVE',
-    latency: 'LATENCY: < 10ms | SIZE: 425x550',
-    heroTag: 'Zero Screen Clutter. Pure Execution.\nThe 425x550 Desktop Futures Scalping Terminal.',
-    heroSub: 'Tired of bloated web dashboards lagging when volatility spikes? TRADE SNIPER is an ultra-lightweight, native GUI designed for scalpers who demand sub-millisecond execution beside their charts.',
+    statusRight: 'MULTI-PLATFORM · ZERO SERVER',
+    heroTag: 'Zero Screen Clutter. Zero Backend Server.\nThe All-in-One Futures Scalping Cockpit.',
+    heroSub:
+      'Tired of lagging web dashboards when volatility explodes? TRADE SNIPER is a native, non-custodial execution cockpit for iOS and macOS — built for scalpers who demand maker-fee speed, 5-style Spider-Net grids, and local Keychain/AES-256 security.',
     pill1: '⚡ SUB-10MS EXECUTION',
-    pill2: '🎯 SNIPE & SPIDER ORDERS',
-    pill3: '🛡️ AES-256 CLIENT VAULT',
-    pill4: '📐 3:4 GOLDEN COMPACT',
-    card1Title: '425x550 Golden Ratio',
-    card1Desc: 'Occupies just 425x550 pixels. Snaps neatly alongside your TradingView or multicharts without obstructing candles or order books.',
-    card2Title: 'Snipe Limit Orders',
-    card2Desc: 'Auto-calculate percentage-based quantity and execute high-speed limit snipes (-0.02% ~ 1.00% gap) to catch sudden breakout wicks with zero lag.',
-    card3Title: 'Market-Speed Limit Orders',
-    card3Desc: 'Stop paying high taker fees. Injects ultra-fast Post-Only limit orders at the top of the book for instant fills at maker rates, with auto-market fallback.',
-    card4Title: 'One-Click Spider-Net Grid',
-    card4Desc: 'Stop manually clicking hundreds of ladder orders! Combine Gap × Base × Count presets to blanket the order book in a single click, and sweep-cancel in a second.',
-    card5Title: '100% Client-Side Vault',
-    card5Desc: 'Your API secrets never touch any external server. Everything is encrypted via AES-256 and stored exclusively on your local machine.',
-    card6Title: 'Binance & Bybit Dual Engine',
-    card6Desc: 'Instantly swap between Binance Futures and Bybit Derivatives with live symbol stream and automatic tick-size rounding.',
-    ctaTitle: 'GET READY TO SNIPE',
-    ctaDesc: 'Lightweight native performance. No telemetry, zero bloatware, pure speed.',
-    macBtn: 'Download for Mac (v2.0)',
-    winBtn: 'Download for Windows',
+    pill2: '🎯 SNIPE & 5-STYLE SPIDER GRID',
+    pill3: '🛡️ ZERO-SERVER LOCAL VAULT',
+    pill4: '📱 iOS · macOS ALL-IN-ONE',
+    secWeapons: 'CORE EXECUTION & PLATFORM ARCHITECTURE',
+    secWeaponsTag: '🟠 EXECUTION  ·  🟢 PLATFORM',
+    card1Title: 'Cross-Platform Cockpit',
+    card1Desc:
+      '425×550 golden-ratio macOS desktop terminal plus native SwiftUI iOS app with 15-timeframe live WebSocket candle charts, avg-price lines, and order overlays.',
+    card2Title: 'Snipe Limit & 4-Step Maker Exit',
+    card2Desc:
+      'Catch violent wicks with 0.01%–30% gap sniping. Scale out with 10% / 25% / 50% / 100% pure maker exits synced directly to your snipe gap percentage.',
+    card3Title: 'Market-Speed Maker & Split Stops',
+    card3Desc:
+      'Inject Post-Only top-of-book orders for instant fills at maker rates. Defend positions with Entry-Price or Mark-Price stops and independent 100/50/25/10% split layering.',
+    card4Title: '5-Style Spider-Net & Pinpoint Undo',
+    card4Desc:
+      'Deploy Ladder, 3-Tier, Accel, Floor, or Sand grids in one tap. Shift live nets in-place without cancel-storms, and step back layer-by-layer with pinpoint Undo/Redo (↩️/↪️).',
+    card5Title: '100% Zero-Server Security Vault',
+    card5Desc:
+      'Non-custodial by design. No developer backend ever touches your API keys — encrypted exclusively on-device via Apple Keychain + Face ID (iOS) or AES-256 Vault (macOS).',
+    card6Title: 'Binance & Bybit + AI Trade Audit',
+    card6Desc:
+      'Switch between Binance Futures and Bybit V5 (Crypto & TradFi) with isolated per-symbol presets, plus 7d–5y AI-ready trade reports and raw CSV export.',
+    secFlow: 'HOW IT WORKS (30-SECOND START)',
+    secFlowTag: 'NO ACCOUNT SIGN-UP REQUIRED',
+    step1Title: 'Instant DEMO Sandbox',
+    step1Desc:
+      'Launch the app and test every maker entry, Spider-Net style, Undo/Redo, and split exit immediately in DEMO mode — zero API key required.',
+    step2Title: 'Device-Only API Key Setup',
+    step2Desc:
+      'Create a Futures-only API key on Binance or Bybit (Withdrawals OFF) and store it strictly in your device Keychain or encrypted local vault.',
+    step3Title: 'Snipe & Layer at Maker Rates',
+    step3Desc:
+      'Connect directly from your device to exchange WebSockets & REST APIs with zero middleman server, zero latency penalty, and zero telemetry.',
+    secPricing: 'SIMPLE, TRANSPARENT PLANS (iOS / MOBILE)',
+    secPricingTag: 'STOREKIT 2 · NO SUBSCRIPTION SERVER',
+    freeTier: 'FREE TIER',
+    freeBadge: 'FOREVER FREE',
+    freePrice: '$0  /  ₩0',
+    freeItems: [
+      '✓ Unlimited DEMO Paper Trading (All Features)',
+      '✓ Real-Time WebSocket Candle Chart (15 Timeframes)',
+      '✓ LIVE API Basic Maker Entry & Exit',
+      '✓ 100% Local Apple Keychain + Face ID Security',
+      '✓ Light (macOS Heritage) / Dark / System Themes',
+    ],
+    proTier: 'TRADE SNIPER PRO',
+    proBadge: 'FULL ARSENAL',
+    proPrice: 'Monthly $5.99 (₩7,900)  ·  Yearly $39.99 (₩59,000 · 7d Trial)\nLifetime License $89.99 (₩129,000)',
+    proItems: [
+      '★ All 5 Spider-Net Grid Styles (Ladder · 3-Tier · Accel · Floor · Sand)',
+      '★ In-Place Net Shift Up/Down (No Order Evaporation)',
+      '★ Pinpoint Layer-by-Layer Undo / Redo (↩️ / ↪️)',
+      '★ Entry / Mark Split Stop-Loss Layering (100/50/25/10%)',
+      '★ Full Multi-Exchange Access (Binance Futures + Bybit V5)',
+    ],
+    ctaTitle: 'ALL-IN-ONE PLATFORM HUB',
+    ctaDesc:
+      'Native speed across mobile and desktop. Choose your platform below or check our Guide & Support page.',
+    iosLabel: 'App Store (iOS)',
+    iosSub: 'TestFlight Active · Launch Soon',
+    androidLabel: 'Google Play',
+    androidSub: 'Android Roadmap',
+    macLabel: 'macOS Desktop',
+    macSub: 'Apple Silicon · Notarized v2.0',
+    winLabel: 'Windows x64',
+    winSub: 'Desktop Pipeline',
     kofiBtn: 'Buy Me a Coffee (Ko-fi)',
-    footer: 'TRADE SNIPER © 2026. ALL RIGHTS RESERVED.',
-    footerSub: 'BUILT FOR SPEED. TRADE RESPONSIBLY.',
-    modalNotice: 'SYSTEM NOTICE: RELEASE PIPELINE',
-    modalTitle: (platform: string) => `🎯 TRADE SNIPER v2.0 (${platform === 'mac' ? 'macOS Apple Silicon' : 'Windows x64'})`,
-    modalDesc: 'Latest release build packaging & final security verification in progress.\nDirect download pipeline will open shortly.',
+    supportLink: 'Need help setting up API keys or reading our Privacy Policy?',
+    supportBtn: 'Open Guide & Support →',
+    modalHeader: 'SYSTEM NOTICE: PLATFORM RELEASE PIPELINE',
     modalConfirm: '[ CONFIRM ]',
+    modalPlatformInfo: {
+      ios: {
+        title: '📱 TRADE SNIPER for iOS (App Store)',
+        desc: 'Native SwiftUI build is live on Apple TestFlight and currently in final StoreKit 2 & App Store review prep.\nOfficial App Store link will activate here upon approval.',
+        specs: [
+          '• Bundle ID: com.hundeok.tradesniper',
+          '• Security: Apple Keychain + Face ID Grace Lock',
+          '• Exchanges: Binance Futures & Bybit V5 Direct',
+        ],
+      },
+      android: {
+        title: '🤖 TRADE SNIPER for Android (Google Play)',
+        desc: 'Native Kotlin / Jetpack Compose port is scheduled right after the iOS App Store release, bringing the exact same 5-style Spider-Net and zero-server vault to Android.',
+        specs: [
+          '• Status: Scheduled Next Platform Release',
+          '• Security: Android Keystore + BiometricPrompt',
+          '• Contact: hundeok@naver.com',
+        ],
+      },
+      mac: {
+        title: '💻 TRADE SNIPER for macOS (Apple Silicon)',
+        desc: 'Apple Notarized v2.0 desktop build is verified in live trading. Public clean-room installer package (without personal presets) is being finalized for direct download.',
+        specs: [
+          '• Version: v2.0 (Apple Silicon ARM64)',
+          '• Security: Hardened Runtime & Apple Notarized',
+          '• Features: 425×550 Cockpit, Hotkeys, AI Audit CSV',
+        ],
+      },
+      win: {
+        title: '🪟 TRADE SNIPER for Windows (x64)',
+        desc: 'Windows desktop packaging pipeline is planned following the macOS public release and iOS App Store launch.',
+        specs: [
+          '• Target: Windows 10 / 11 (x64)',
+          '• Security: 100% Local AES-256 Vault',
+          '• Contact: hundeok@naver.com',
+        ],
+      },
+    },
   },
   ko: {
-    statusEngine: '시스템: 바이낸스 & 바이비트 선물 실시간 엔진 가동 중',
-    latency: '지연시간: < 10ms | 규격: 425x550',
-    heroTag: '차트를 가리지 않는 425x550 초소형 터미널.\n오직 스캘핑 본질에만 집중하는 초경량 선물 UI.',
-    heroSub: '변동성 폭발할 때 버벅이는 무거운 웹 화면에 지치셨나요? TRADE SNIPER는 차트 바로 옆에 밀착시켜 0.01초 찰나의 순간을 낚아채는 네이티브 스캘퍼 전용 GUI입니다.',
+    statusRight: '멀티 플랫폼 · 서버 0% 비수탁',
+    heroTag: '차트를 가리지 않는 초경량 스캘핑 콕핏.\n외부 서버 없는 100% 로컬 선물 트레이딩 터미널.',
+    heroSub:
+      '변동성 폭발할 때 버벅이는 무거운 웹 화면에 지치셨나요? TRADE SNIPER는 iOS와 macOS에서 0.01초 메이커 체결, 5대 거미줄 스타일, 핀셋 Undo/Redo, 그리고 기기 전용 Keychain/AES-256 보안을 제공하는 네이티브 스캘퍼 전용 터미널입니다.',
     pill1: '⚡ 0.01초 초저지연 체결',
-    pill2: '🎯 낚아채기 & 거미줄 주문',
-    pill3: '🛡️ AES-256 로컬 암호화',
-    pill4: '📐 3:4 황금비율 컴팩트',
-    card1Title: '425x550 황금비율 컴팩트',
-    card1Desc: '단 425x550 픽셀의 초슬림 규격. 트레이딩뷰 차트나 호가창을 전혀 가리지 않고 화면 구석에 완벽하게 밀착됩니다.',
-    card2Title: '0.01% 눌림목 낚아채기',
-    card2Desc: '퍼센트 갭(-0.02% ~ 1.00%) 기반 고속 스나이핑. 순간적인 급락/급등 꼬리를 0.01초 만에 낚아채 체결시킵니다.',
-    card3Title: '시장가 같은 지정가 (메이커 수수료)',
-    card3Desc: '비싼 시장가(Taker) 수수료를 낼 필요가 없습니다. 최우선 호가에 초저지연 지정가(Post-Only)로 찔러 넣어 시장가 속도로 즉시 체결시키며 수수료는 메이커로 절약합니다.',
-    card4Title: '원클릭 스마트 거미줄 (Spider-Net)',
-    card4Desc: '손 아프게 하나하나 분할 주문 걸지 마세요! Gap(간격) × Base(이격) × 개수(5~500개) 프리셋 조합으로, 클릭 한 번에 촘촘한 그물망 호가를 쫙 깔고 1초 만에 일괄 회수합니다.',
-    card5Title: '100% 로컬 보안 금고',
-    card5Desc: '대표님의 API Key와 Secret은 어떠한 외부 서버로도 1바이트조차 전송되지 않습니다. 내 PC에만 AES-256으로 암호화 보관됩니다.',
-    card6Title: '바이낸스 & 바이비트 듀얼 연동',
-    card6Desc: '클릭 한 번으로 바이낸스 선물과 바이비트 파생상품을 즉각 전환. 실시간 종목 시세 연동 및 틱 사이즈 자동 보정.',
-    ctaTitle: '스나이핑 준비 완료',
-    ctaDesc: '네이티브의 압도적 속도감. 불필요한 트래킹 없이 오직 가볍고 빠른 트레이딩.',
-    macBtn: 'Mac용 다운로드 (v2.0)',
-    winBtn: 'Windows용 다운로드',
+    pill2: '🎯 낚아채기 & 5대 거미줄',
+    pill3: '🛡️ 서버 0% 로컬 보안 금고',
+    pill4: '📱 iOS · macOS 올인원',
+    secWeapons: '핵심 실전 무기 & 플랫폼 아키텍처',
+    secWeaponsTag: '🟠 실전 무기  ·  🟢 플랫폼/보안',
+    card1Title: '크로스 플랫폼 스캘핑 콕핏',
+    card1Desc:
+      '차트 옆에 밀착되는 425×550 macOS 데스크탑과 15개 타임프레임 실시간 WebSocket 캔들 차트·평단선·주문선이 통합된 SwiftUI 네이티브 iOS 앱을 제공합니다.',
+    card2Title: '낚아채기 & 4분할 메이커 청산',
+    card2Desc:
+      '0.01%~30% 퍼센트 갭으로 급락·급등 꼬리를 낚아챕니다. 10% / 25% / 50% / 100% 4분할 청산 시 낚아채기 갭과 연동해 100% 순수 메이커 수수료로 익절합니다.',
+    card3Title: '시장가급 1호가 메이커 & 분할 스탑',
+    card3Desc:
+      '최우선 호가(Post-Only)로 즉시 체결을 노려 비싼 테이커 수수료를 아낍니다. 평단·현재가 스탑에 독립 비중(100/50/25/10%) 적층 방어까지 지원합니다.',
+    card4Title: '거미줄 5대 스타일 & 핀셋 Undo/Redo',
+    card4Desc:
+      '균등·3단·가속·바닥·샌드 5가지 패턴으로 그물을 한 방에 투하합니다. 취소 없는 제자리 그물 이동과 회차별 핀셋 되돌리기/다시실행(↩️/↪️)으로 정교하게 레이어링하세요.',
+    card5Title: '100% Zero-Server 로컬 보안 금고',
+    card5Desc:
+      '비수탁(Non-custodial) 구조로 개발자 서버가 존재하지 않습니다. API 키는 iOS Apple Keychain + Face ID 또는 macOS AES-256 로컬 금고에만 암호화 저장됩니다.',
+    card6Title: '바이낸스·바이비트 듀얼 & AI 매매분석',
+    card6Desc:
+      '바이낸스 선물과 바이비트 V5(코인·미국주식 TradFi)를 종목별 독립 설정으로 즉시 전환하고, 7일~5년 장기 매매분석 리포트와 CSV를 1초 만에 추출합니다.',
+    secFlow: '30초 실전 시작 워크플로우',
+    secFlowTag: '회원가입 없음 · 즉시 실행',
+    step1Title: 'API 없이 DEMO 즉시 체험',
+    step1Desc:
+      '앱을 켜자마자 DEMO 모의투자 모드에서 메이커 진입, 5대 거미줄, 핀셋 Undo/Redo, 4분할 청산까지 모든 손맛을 먼저 체험하세요.',
+    step2Title: '출금 OFF API 키 기기 저장',
+    step2Desc:
+      '바이낸스·바이비트에서 출금 권한을 끈 선물 전용 API 키를 발급해 내 기기 Keychain 또는 로컬 암호화 금고에만 안전하게 보관합니다.',
+    step3Title: '기기 ↔ 거래소 0.01초 직결 매매',
+    step3Desc:
+      '중간 서버를 거치지 않고 내 기기에서 거래소 WebSocket·REST 서버로 직접 통신하여, 최저 지연시간과 완벽한 프라이버시를 동시에 확보합니다.',
+    secPricing: '명확한 요금제 구성 (iOS / 모바일)',
+    secPricingTag: 'APPLE STOREKIT 2 · 공식 인앱결제',
+    freeTier: '무료 (FREE)',
+    freeBadge: '평생 무료',
+    freePrice: '₩0  /  $0',
+    freeItems: [
+      '✓ DEMO 모의투자 전 기능 무제한 체험',
+      '✓ 실시간 WebSocket 캔들 차트 (15개 타임프레임)',
+      '✓ LIVE 실전 기본 단일 메이커 진입 & 청산',
+      '✓ 100% 로컬 Apple Keychain + Face ID 보안 잠금',
+      '✓ 라이트(macOS 컬러 계승) · 다크 · 시스템 테마',
+    ],
+    proTier: 'TRADE SNIPER PRO',
+    proBadge: '풀 아스널',
+    proPrice: '월간 ₩7,900 ($5.99)  ·  연간 ₩59,000 ($39.99 · 7일 무료)\n평생 소장권 ₩129,000 ($89.99)',
+    proItems: [
+      '★ 거미줄 5대 스타일 전체 해금 (균등·3단·가속·바닥·샌드)',
+      '★ 주문 증발 없는 제자리 그물 올리기 / 내리기',
+      '★ 회차별 핀셋 Undo / Redo (↩️ / ↪️) 엔진',
+      '★ 평단 · 현재가 분할 적층 스탑 (100/50/25/10%)',
+      '★ 바이낸스 선물 + 바이비트 V5 멀티 거래소 완전 지원',
+    ],
+    ctaTitle: '올인원 멀티플랫폼 다운로드 허브',
+    ctaDesc:
+      '모바일과 데스크탑 어디서나 네이티브의 압도적 속도감을 경험하세요. 플랫폼별 출시 및 다운로드 상태를 확인할 수 있습니다.',
+    iosLabel: 'App Store (iOS)',
+    iosSub: 'TestFlight 가동 중 · 곧 정식 출시',
+    androidLabel: 'Google Play',
+    androidSub: 'Android 출시 예정',
+    macLabel: 'macOS 데스크탑',
+    macSub: 'Apple Silicon · 공증 v2.0',
+    winLabel: 'Windows x64',
+    winSub: '데스크탑 배포 예정',
     kofiBtn: '개발자 커피 후원하기 (Ko-fi)',
-    footer: 'TRADE SNIPER © 2026. ALL RIGHTS RESERVED.',
-    footerSub: '속도를 위해 설계됨. 책임감 있게 매매하세요.',
-    modalNotice: '시스템 알림: 릴리즈 파이프라인',
-    modalTitle: (platform: string) => `🎯 TRADE SNIPER v2.0 (${platform === 'mac' ? 'macOS Apple Silicon' : 'Windows x64'})`,
-    modalDesc: '최신 릴리즈 빌드 패키징 및 최종 보안 검증 단계입니다.\n곧 정식 다운로드 파이프라인이 열릴 예정입니다.',
+    supportLink: 'API 키 안전 발급 방법이나 개인정보 보호 정책이 궁금하신가요?',
+    supportBtn: '가이드 · 고객지원 보기 →',
+    modalHeader: '시스템 알림: 플랫폼 릴리즈 파이프라인',
     modalConfirm: '[ 확인 (CONFIRM) ]',
-  }
+    modalPlatformInfo: {
+      ios: {
+        title: '📱 TRADE SNIPER for iOS (App Store)',
+        desc: 'SwiftUI 네이티브 앱이 Apple TestFlight에서 실계좌 검증을 마쳤으며, 현재 StoreKit 2 유료화 및 App Store 정식 심사 마무리 단계입니다.\n승인 즉시 이 버튼이 App Store 공식 페이지로 연결됩니다.',
+        specs: [
+          '• 번들 ID: com.hundeok.tradesniper',
+          '• 보안: Apple Keychain + Face ID 유예 잠금',
+          '• 거래소: Binance Futures & Bybit V5 직접 연동',
+        ],
+      },
+      android: {
+        title: '🤖 TRADE SNIPER for Android (Google Play)',
+        desc: 'iOS App Store 정식 출시 직후 Kotlin / Jetpack Compose 네이티브 버전으로 이식하여, 동일한 5대 거미줄과 로컬 보안 금고를 Google Play에 선보일 예정입니다.',
+        specs: [
+          '• 상태: 차기 플랫폼 출시 로드맵 확정',
+          '• 보안: Android Keystore + 생체인증 잠금',
+          '• 문의: hundeok@naver.com',
+        ],
+      },
+      mac: {
+        title: '💻 TRADE SNIPER for macOS (Apple Silicon)',
+        desc: 'Apple 공식 공증(Notarized) v2.0 데스크탑 앱의 실전 검증이 완료되었습니다. 일반 사용자용 클린 설치 패키지(개인 키 미포함) 마무리 후 다운로드가 열립니다.',
+        specs: [
+          '• 버전: v2.0 (Apple Silicon ARM64)',
+          '• 보안: Hardened Runtime & Apple Notarized',
+          '• 주요기능: 425×550 콕핏, 단축키, AI 매매분석 CSV',
+        ],
+      },
+      win: {
+        title: '🪟 TRADE SNIPER for Windows (x64)',
+        desc: 'macOS 공개 패키지 및 iOS App Store 정식 출시 이후 Windows x64 데스크탑 빌드가 순차 공개될 예정입니다.',
+        specs: [
+          '• 지원 환경: Windows 10 / 11 (x64)',
+          '• 보안: 100% 로컬 AES-256 암호화 볼트',
+          '• 문의: hundeok@naver.com',
+        ],
+      },
+    },
+  },
 };
 
 export default function Home() {
-  const [lang, setLang] = useState<'en' | 'ko'>('en');
+  const { lang } = useLang();
   const [showModal, setShowModal] = useState(false);
-  const [targetPlatform, setTargetPlatform] = useState<'mac' | 'win'>('mac');
+  const [targetPlatform, setTargetPlatform] = useState<PlatformKey>('ios');
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem('trade_sniper_lang') as 'en' | 'ko' | null;
-      if (saved === 'en' || saved === 'ko') {
-        setLang(saved);
+  const cur = copy[lang];
+
+  const handlePlatformClick = (platform: PlatformKey) => {
+    const url = PLATFORM_LINKS[platform];
+    if (url) {
+      if (url.startsWith('http')) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        window.location.href = url;
       }
-    } catch (e) {
-      // ignore in environments without localStorage
-    }
-  }, []);
-
-  const cur = t[lang];
-
-  // 다운로드 파일이 준비되면 true로 바꾸고 URL을 연결하면 즉시 다운로드 모드로 전환됩니다.
-  const IS_DOWNLOAD_READY = false;
-  const MAC_DOWNLOAD_URL = "/downloads/Trade_UI_Binance_v2.zip";
-  const WIN_DOWNLOAD_URL = "/downloads/Trade_UI_Binance_v2_win.zip";
-
-  const handleDownloadClick = (platform: 'mac' | 'win') => {
-    if (IS_DOWNLOAD_READY) {
-      window.location.href = platform === 'mac' ? MAC_DOWNLOAD_URL : WIN_DOWNLOAD_URL;
     } else {
       setTargetPlatform(platform);
       setShowModal(true);
     }
   };
 
-  const toggleLang = () => {
-    setLang((prev) => {
-      const next = prev === 'en' ? 'ko' : 'en';
-      try {
-        localStorage.setItem('trade_sniper_lang', next);
-      } catch (e) {
-        // ignore
-      }
-      return next;
-    });
-  };
+  const modalData = cur.modalPlatformInfo[targetPlatform];
 
   return (
-    <main style={{ minHeight: '100vh', padding: '1.5rem 1rem', position: 'relative' }}>
-      
-      {/* ============================================================ */}
-      {/* Floating Retro Mascots (Left & Right) */}
-      {/* ============================================================ */}
-      
-      {/* Mascot Left 1: Pixel Sniper Crosshair with neon orange target center */}
-      <div className="mascot-left-1">
-        <svg width="78" height="78" viewBox="0 0 16 16">
-          <path d="M7 0h2v3H7V0zm0 13h2v3H7v-3zM0 7h3v2H0V7zm13 0h3v2h-3V7zM5 3h6v2H5V3zm-2 2h2v6H3V5zm10 0h-2v6h2V5zm-8 6h6v2H5v-2z" fill="var(--border-color)" />
-          <path d="M7 7h2v2H7V7z" fill="var(--neon-orange)" />
-        </svg>
+    <RetroShell
+      titleText="TRADE_SNIPER.app"
+      badgeText="v2.0 · iOS & MAC"
+      onTitleControlClick={() => {
+        setTargetPlatform('ios');
+        setShowModal(true);
+      }}
+    >
+      {/* Status Bar */}
+      <div className="retro-status-bar">
+        <div className="status-indicator">
+          <span className="pulse-dot" />
+          {lang === 'en' ? (
+            <span>
+              SYSTEM:{' '}
+              <span style={{ color: '#c27803', fontWeight: 700 }}>BINANCE</span> &amp;{' '}
+              <span style={{ color: '#ea580c', fontWeight: 700 }}>BYBIT</span> FUTURES ENGINE LIVE
+            </span>
+          ) : (
+            <span>
+              시스템:{' '}
+              <span style={{ color: '#c27803', fontWeight: 700 }}>바이낸스</span> &amp;{' '}
+              <span style={{ color: '#ea580c', fontWeight: 700 }}>바이비트</span> 선물 엔진 가동 중
+            </span>
+          )}
+        </div>
+        <div>
+          <span style={{ color: '#16a34a', fontWeight: 700 }}>{cur.statusRight}</span>
+        </div>
       </div>
 
-      {/* Mascot Left 2: Pixel Bullish Candlestick in neon green */}
-      <div className="mascot-left-2">
-        <svg width="68" height="68" viewBox="0 0 16 16" fill="var(--neon-green)">
-          <path d="M7 0h2v3H7V0zm-3 3h8v9H4V3zm3 9h2v4H7v-4zm-4-4h2v2H3V8zm10-2h2v2h-2V6z" />
-        </svg>
+      {/* Hero Section */}
+      <div className="hero-box">
+        <div className="hero-logo-frame">
+          <Image
+            src="/logo.jpg"
+            alt="TRADE SNIPER Logo"
+            width={800}
+            height={800}
+            style={{ width: '100%', height: 'auto', display: 'block' }}
+            priority
+          />
+        </div>
+
+        <h1 className="hero-tagline" style={{ whiteSpace: 'pre-line' }}>
+          {cur.heroTag}
+        </h1>
+
+        <p className="hero-subtext">{cur.heroSub}</p>
+
+        <div className="specs-bar">
+          <span className="spec-pill spec-pill-orange">{cur.pill1}</span>
+          <span className="spec-pill spec-pill-orange">{cur.pill2}</span>
+          <span className="spec-pill spec-pill-green">{cur.pill3}</span>
+          <span className="spec-pill spec-pill-green">{cur.pill4}</span>
+        </div>
       </div>
 
-      {/* Mascot Right 1: Pixel Rocket (To The Moon) with neon orange flames */}
-      <div className="mascot-right-1">
-        <svg width="76" height="76" viewBox="0 0 16 16">
-          <path d="M7 1h2v2H7V1zm-1 2h4v2H6V3zm-1 2h6v4H5V5zm-2 4h10v2H3V9zm-1 2h2v3H2v-3zm10 0h2v3h-2v-3z" fill="var(--border-color)" />
-          <path d="M7 11h2v2H7v-2zm-1 2h4v2H6v-2z" fill="var(--neon-orange)" />
-        </svg>
+      {/* Section 1: 6 Core Weapons (비정형 컬러 체계 유지: 외적=네온그린, 내적=네온오렌지) */}
+      <div className="section-heading">
+        <h2>{cur.secWeapons}</h2>
+        <span className="section-tag">{cur.secWeaponsTag}</span>
       </div>
 
-      {/* Mascot Right 2: Pixel Diamond Hands in neon green */}
-      <div className="mascot-right-2">
-        <svg width="72" height="72" viewBox="0 0 16 16" fill="var(--neon-green)">
-          <path d="M4 2h8v2H4V2zm-2 2h12v2H2V4zm-1 2h14v2H1V6zm2 2h10v2H3V8zm2 2h6v2H5v-2zm2 2h2v2H7v-2z" />
-        </svg>
-      </div>
-
-      {/* ============================================================ */}
-      {/* Main Mac Window Container */}
-      {/* ============================================================ */}
-      <div className="mac-window">
-        {/* Title Bar */}
-        <div className="mac-titlebar">
-          <div className="mac-controls">
-            <div className="mac-btn-box" onClick={() => setShowModal(true)}></div>
-            <div className="mac-btn-box"></div>
+      <div className="features-grid">
+        {/* 1. 외적: 크로스 플랫폼 콕핏 (네온그린) */}
+        <div className="feature-card card-accent-green">
+          <div className="feature-card-header">
+            <span>📐</span> {cur.card1Title}
           </div>
-          
-          <div className="mac-titlebar-title">
-            TRADE_SNIPER_v2.0.app <span className="retro-badge-neon">v2.0 LIVE</span>
-          </div>
+          <div className="feature-card-body">{cur.card1Desc}</div>
+        </div>
 
-          <div className="mac-controls">
-            {/* Retro EN / KO Language Toggle */}
-            <button className="lang-toggle-btn" onClick={toggleLang} title="Toggle Language (EN / KO)">
-              <span className={lang === 'en' ? 'lang-active' : 'lang-inactive'}>EN</span>
-              <span className="lang-slash">/</span>
-              <span className={lang === 'ko' ? 'lang-active' : 'lang-inactive'}>KO</span>
-            </button>
-            <div className="mac-btn-box"></div>
+        {/* 2. 내적: 낚아채기 & 4분할 메이커 청산 (네온오렌지) */}
+        <div className="feature-card card-accent-orange">
+          <div className="feature-card-header">
+            <span>🎯</span> {cur.card2Title}
+          </div>
+          <div className="feature-card-body">{cur.card2Desc}</div>
+        </div>
+
+        {/* 3. 내적: 시장가급 1호가 메이커 & 분할 스탑 (네온오렌지) */}
+        <div className="feature-card card-accent-orange">
+          <div className="feature-card-header">
+            <span>⚡</span> {cur.card3Title}
+          </div>
+          <div className="feature-card-body">{cur.card3Desc}</div>
+        </div>
+
+        {/* 4. 내적: 거미줄 5대 스타일 & 핀셋 Undo/Redo (네온오렌지) */}
+        <div className="feature-card card-accent-orange">
+          <div className="feature-card-header">
+            <span>🕸️</span> {cur.card4Title}
+          </div>
+          <div className="feature-card-body">{cur.card4Desc}</div>
+        </div>
+
+        {/* 5. 외적: 100% Zero-Server 보안 금고 (네온그린) */}
+        <div className="feature-card card-accent-green">
+          <div className="feature-card-header">
+            <span>🛡️</span> {cur.card5Title}
+          </div>
+          <div className="feature-card-body">{cur.card5Desc}</div>
+        </div>
+
+        {/* 6. 외적: 바이낸스 & 바이비트 듀얼 + AI 매매분석 (네온그린) */}
+        <div className="feature-card card-accent-green">
+          <div className="feature-card-header">
+            <span>🔄</span> {cur.card6Title}
+          </div>
+          <div className="feature-card-body">{cur.card6Desc}</div>
+        </div>
+      </div>
+
+      {/* Section 2: 3-Step Workflow */}
+      <div className="section-heading">
+        <h2>{cur.secFlow}</h2>
+        <span className="section-tag">{cur.secFlowTag}</span>
+      </div>
+
+      <div className="workflow-grid">
+        <div className="workflow-step">
+          <span className="workflow-num">STEP 01</span>
+          <div className="workflow-title">{cur.step1Title}</div>
+          <div className="workflow-desc">{cur.step1Desc}</div>
+        </div>
+        <div className="workflow-step">
+          <span className="workflow-num">STEP 02</span>
+          <div className="workflow-title">{cur.step2Title}</div>
+          <div className="workflow-desc">{cur.step2Desc}</div>
+        </div>
+        <div className="workflow-step">
+          <span className="workflow-num">STEP 03</span>
+          <div className="workflow-title">{cur.step3Title}</div>
+          <div className="workflow-desc">{cur.step3Desc}</div>
+        </div>
+      </div>
+
+      {/* Section 3: Pricing (Free vs Pro) */}
+      <div className="section-heading">
+        <h2>{cur.secPricing}</h2>
+        <span className="section-tag">{cur.secPricingTag}</span>
+      </div>
+
+      <div className="pricing-grid">
+        <div className="pricing-card pricing-card-free">
+          <div>
+            <div className="pricing-header">
+              <span className="pricing-tier">{cur.freeTier}</span>
+              <span className="retro-badge-neon" style={{ marginLeft: 0 }}>
+                {cur.freeBadge}
+              </span>
+            </div>
+            <div className="pricing-price">{cur.freePrice}</div>
+            <ul className="pricing-list">
+              {cur.freeItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Content */}
-        <div className="mac-content">
-          {/* Status Bar */}
-          <div className="retro-status-bar">
-            <div className="status-indicator">
-              <span className="pulse-dot"></span>
-              {lang === 'en' ? (
-                <span>SYSTEM: <span style={{ color: '#c27803', fontWeight: 700 }}>BINANCE</span> &amp; <span style={{ color: '#ea580c', fontWeight: 700 }}>BYBIT</span> FUTURES ENGINE LIVE</span>
-              ) : (
-                <span>시스템: <span style={{ color: '#c27803', fontWeight: 700 }}>바이낸스</span> &amp; <span style={{ color: '#ea580c', fontWeight: 700 }}>바이비트</span> 선물 엔진 가동 중</span>
-              )}
+        <div className="pricing-card pricing-card-pro">
+          <div>
+            <div className="pricing-header">
+              <span className="pricing-tier">{cur.proTier}</span>
+              <span className="retro-badge-orange">{cur.proBadge}</span>
             </div>
-            <div>
-              {lang === 'en' ? 'LATENCY: ' : '지연시간: '}
-              <span style={{ color: '#16a34a', fontWeight: 700 }}>&lt; 10ms</span> | {lang === 'en' ? 'SIZE: 425x550' : '규격: 425x550'}
+            <div className="pricing-price" style={{ whiteSpace: 'pre-line', fontSize: '0.88rem' }}>
+              {cur.proPrice}
             </div>
-          </div>
-
-          {/* Hero Section */}
-          <div className="hero-box">
-            <div className="hero-logo-frame">
-              <Image
-                src="/logo.jpg"
-                alt="TRADE SNIPER Logo"
-                width={800}
-                height={800}
-                style={{ width: '100%', height: 'auto', display: 'block' }}
-                priority
-              />
-            </div>
-
-            <h1 className="hero-tagline" style={{ whiteSpace: 'pre-line' }}>
-              {cur.heroTag}
-            </h1>
-
-            <p className="hero-subtext">
-              {cur.heroSub}
-            </p>
-
-            <div className="specs-bar">
-              <span className="spec-pill spec-pill-orange">{cur.pill1}</span>
-              <span className="spec-pill spec-pill-orange">{cur.pill2}</span>
-              <span className="spec-pill spec-pill-green">{cur.pill3}</span>
-              <span className="spec-pill spec-pill-green">{cur.pill4}</span>
-            </div>
-          </div>
-
-          {/* 6 Feature Grid */}
-          <div className="features-grid">
-            {/* 1. 외적: 황금비율 (네온그린) */}
-            <div className="feature-card card-accent-green">
-              <div className="feature-card-header">
-                <span>📐</span> {cur.card1Title}
-              </div>
-              <div className="feature-card-body">
-                {cur.card1Desc}
-              </div>
-            </div>
-
-            {/* 2. 내적: 눌림목 낚아채기 (네온오렌지) */}
-            <div className="feature-card card-accent-orange">
-              <div className="feature-card-header">
-                <span>🎯</span> {cur.card2Title}
-              </div>
-              <div className="feature-card-body">
-                {cur.card2Desc}
-              </div>
-            </div>
-
-            {/* 3. 내적: 시장가 같은 지정가 (네온오렌지) */}
-            <div className="feature-card card-accent-orange">
-              <div className="feature-card-header">
-                <span>⚡</span> {cur.card3Title}
-              </div>
-              <div className="feature-card-body">
-                {cur.card3Desc}
-              </div>
-            </div>
-
-            {/* 4. 내적: 원클릭 스마트 거미줄 (네온오렌지) */}
-            <div className="feature-card card-accent-orange">
-              <div className="feature-card-header">
-                <span>🕸️</span> {cur.card4Title}
-              </div>
-              <div className="feature-card-body">
-                {cur.card4Desc}
-              </div>
-            </div>
-
-            {/* 5. 외적: 로컬 보안 금고 (네온그린) */}
-            <div className="feature-card card-accent-green">
-              <div className="feature-card-header">
-                <span>🛡️</span> {cur.card5Title}
-              </div>
-              <div className="feature-card-body">
-                {cur.card5Desc}
-              </div>
-            </div>
-
-            {/* 6. 외적: 바이낸스 & 바이비트 (네온그린) */}
-            <div className="feature-card card-accent-green">
-              <div className="feature-card-header">
-                <span>🔄</span> {cur.card6Title}
-              </div>
-              <div className="feature-card-body">
-                {cur.card6Desc}
-              </div>
-            </div>
-          </div>
-
-          {/* Download CTA Section */}
-          <div className="cta-container">
-            <div className="cta-title">{cur.ctaTitle}</div>
-            <p className="cta-desc">{cur.ctaDesc}</p>
-
-            <div className="btn-group">
-              <button
-                className="retro-btn"
-                onClick={() => handleDownloadClick('mac')}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.07-1.86.95-2.94-1 .04-2.17.67-2.85 1.46-.59.69-1.11 1.8-1 2.86 1.12.09 2.24-.57 2.9-1.38z"/>
-                </svg>
-                {cur.macBtn}
-              </button>
-
-              <button
-                className="retro-btn retro-btn-secondary"
-                onClick={() => handleDownloadClick('win')}
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.95-1.8"/>
-                </svg>
-                {cur.winBtn}
-              </button>
-            </div>
-
-            {/* Ko-fi Support Link */}
-            <div className="kofi-section">
-              <a
-                href="https://ko-fi.com/hdcho"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="kofi-btn"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M20.216 6.415l-.132-.666c-.119-.597-.382-1.154-.766-1.62-.383-.465-.873-.824-1.425-1.045C17.34 2.862 16.71 2.75 16.07 2.75H4.25c-.796 0-1.559.316-2.121.879C1.566 4.191 1.25 4.954 1.25 5.75v8.5c0 1.989.79 3.897 2.197 5.303C4.853 20.96 6.761 21.75 8.75 21.75h4.5c1.989 0 3.897-.79 5.303-2.197C19.96 18.147 20.75 16.239 20.75 14.25v-2.155c.677-.282 1.272-.731 1.722-1.303.45-.572.715-1.259.768-1.984.053-.725-.098-1.452-.438-2.098-.34-.646-.864-1.166-1.51-1.503l-.076-.792zm-1.466 3.99c-.068.309-.234.586-.471.785-.238.199-.538.31-.849.31h-.68v-3.5h.68c.311 0 .611.111.849.31.237.199.403.476.471.785.068.309.034.63-.098.918-.132.288-.358.523-.642.668l-.26.724zm-4-4.655v8.5c0 1.193-.474 2.338-1.318 3.182-.844.844-1.989 1.318-3.182 1.318h-4.5c-1.193 0-2.338-.474-3.182-1.318C2.724 16.588 2.25 15.443 2.25 14.25v-8.5c0-.53.211-1.039.586-1.414.375-.375.884-.586 1.414-.586h11.82c.39 0 .77.067 1.13.197.36.13.68.33.95.59.27.26.47.58.6.93.13.35.19.73.19 1.12v.213h-4.24z"/>
-                </svg>
-                {cur.kofiBtn}
-              </a>
-            </div>
-          </div>
-
-          {/* Footer */}
-          <div className="mac-footer">
-            <p>{cur.footer}</p>
-            <p style={{ marginTop: '4px', opacity: 0.7 }}>
-              {cur.footerSub}
-            </p>
+            <ul className="pricing-list">
+              {cur.proItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>
 
-      {/* Retro Coming Soon Modal */}
+      {/* Section 4: All-in-One Download Hub */}
+      <div className="cta-container">
+        <div className="cta-title">{cur.ctaTitle}</div>
+        <p className="cta-desc">{cur.ctaDesc}</p>
+
+        <div className="platform-grid">
+          {/* iOS App Store */}
+          <button
+            type="button"
+            className="retro-btn retro-btn-ios"
+            onClick={() => handlePlatformClick('ios')}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.07-1.86.95-2.94-1 .04-2.17.67-2.85 1.46-.59.69-1.11 1.8-1 2.86 1.12.09 2.24-.57 2.9-1.38z" />
+            </svg>
+            <span className="platform-btn-inner">
+              <span>{cur.iosLabel}</span>
+              <span className="platform-btn-sub">{cur.iosSub}</span>
+            </span>
+          </button>
+
+          {/* Android Google Play */}
+          <button
+            type="button"
+            className="retro-btn retro-btn-secondary"
+            onClick={() => handlePlatformClick('android')}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
+              <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .61.1.86.28l14.18 8.5c.71.43.71 1.47 0 1.9l-14.18 8.5c-.25.18-.55.28-.86.28-.83 0-1.5-.67-1.5-1.5z" />
+            </svg>
+            <span className="platform-btn-inner">
+              <span>{cur.androidLabel}</span>
+              <span className="platform-btn-sub">{cur.androidSub}</span>
+            </span>
+          </button>
+
+          {/* macOS Desktop */}
+          <button
+            type="button"
+            className="retro-btn retro-btn-mac"
+            onClick={() => handlePlatformClick('mac')}
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h6v2H8v1h8v-1h-2v-2h6c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 13H4V6h16v11z" />
+            </svg>
+            <span className="platform-btn-inner">
+              <span>{cur.macLabel}</span>
+              <span className="platform-btn-sub">{cur.macSub}</span>
+            </span>
+          </button>
+
+          {/* Windows Desktop */}
+          <button
+            type="button"
+            className="retro-btn retro-btn-secondary"
+            onClick={() => handlePlatformClick('win')}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
+              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.95-1.8" />
+            </svg>
+            <span className="platform-btn-inner">
+              <span>{cur.winLabel}</span>
+              <span className="platform-btn-sub">{cur.winSub}</span>
+            </span>
+          </button>
+        </div>
+
+        {/* Ko-fi Support Link */}
+        <div className="kofi-section">
+          <a
+            href="https://ko-fi.com/hdcho"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kofi-btn"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.216 6.415l-.132-.666c-.119-.597-.382-1.154-.766-1.62-.383-.465-.873-.824-1.425-1.045C17.34 2.862 16.71 2.75 16.07 2.75H4.25c-.796 0-1.559.316-2.121.879C1.566 4.191 1.25 4.954 1.25 5.75v8.5c0 1.989.79 3.897 2.197 5.303C4.853 20.96 6.761 21.75 8.75 21.75h4.5c1.989 0 3.897-.79 5.303-2.197C19.96 18.147 20.75 16.239 20.75 14.25v-2.155c.677-.282 1.272-.731 1.722-1.303.45-.572.715-1.259.768-1.984.053-.725-.098-1.452-.438-2.098-.34-.646-.864-1.166-1.51-1.503l-.076-.792zm-1.466 3.99c-.068.309-.234.586-.471.785-.238.199-.538.31-.849.31h-.68v-3.5h.68c.311 0 .611.111.849.31.237.199.403.476.471.785.068.309.034.63-.098.918-.132.288-.358.523-.642.668l-.26.724zm-4-4.655v8.5c0 1.193-.474 2.338-1.318 3.182-.844.844-1.989 1.318-3.182 1.318h-4.5c-1.193 0-2.338-.474-3.182-1.318C2.724 16.588 2.25 15.443 2.25 14.25v-8.5c0-.53.211-1.039.586-1.414.375-.375.884-.586 1.414-.586h11.82c.39 0 .77.067 1.13.197.36.13.68.33.95.59.27.26.47.58.6.93.13.35.19.73.19 1.12v.213h-4.24z" />
+            </svg>
+            {cur.kofiBtn}
+          </a>
+        </div>
+
+        <div style={{ marginTop: '1.1rem', fontSize: '0.84rem', color: '#444' }}>
+          <span>{cur.supportLink} </span>
+          <Link
+            href="/support"
+            style={{ color: '#000', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}
+          >
+            {cur.supportBtn}
+          </Link>
+        </div>
+      </div>
+
+      {/* Retro Platform Release Notice Modal */}
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-window" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <span>{cur.modalNotice}</span>
-              <button className="modal-close" onClick={() => setShowModal(false)}>X</button>
+              <span>{cur.modalHeader}</span>
+              <button type="button" className="modal-close" onClick={() => setShowModal(false)}>
+                X
+              </button>
             </div>
             <div className="modal-body">
               <p style={{ fontWeight: 700, fontSize: '1.05rem', marginBottom: '0.8rem' }}>
-                {cur.modalTitle(targetPlatform)}
+                {modalData.title}
               </p>
               <p style={{ marginBottom: '1rem', color: '#333', whiteSpace: 'pre-line' }}>
-                {cur.modalDesc}
+                {modalData.desc}
               </p>
-              <div style={{ background: '#f0f0f0', border: '1px solid #111', padding: '10px', fontSize: '0.82rem', marginBottom: '1.2rem' }}>
-                <div>• Version: v2.0 (Build 2026.10)</div>
-                <div>• Architecture: Universal / Apple Silicon (ARM64)</div>
-                <div>• Security: Hardened Runtime &amp; Notarized</div>
+              <div
+                style={{
+                  background: '#f0f0f0',
+                  border: '1px solid #111',
+                  padding: '10px',
+                  fontSize: '0.82rem',
+                  marginBottom: '1.2rem',
+                }}
+              >
+                {modalData.specs.map((line) => (
+                  <div key={line}>{line}</div>
+                ))}
               </div>
               <button
+                type="button"
                 className="retro-btn"
-                style={{ width: '100%', justifyContent: 'center', padding: '10px' }}
+                style={{ width: '100%', padding: '10px' }}
                 onClick={() => setShowModal(false)}
               >
                 {cur.modalConfirm}
@@ -373,6 +594,6 @@ export default function Home() {
           </div>
         </div>
       )}
-    </main>
+    </RetroShell>
   );
 }

@@ -22,7 +22,7 @@ html, body {
   background-color: var(--bg-color);
   color: var(--text-color);
   font-family: 'Courier Prime', monospace;
-  background-image: 
+  background-image:
     linear-gradient(#d3d3d3 1px, transparent 1px),
     linear-gradient(90deg, #d3d3d3 1px, transparent 1px);
   background-size: 24px 24px;
@@ -35,10 +35,11 @@ html, body {
   background: var(--panel-bg);
   border: 3px solid var(--border-color);
   box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--border-color);
-  max-width: 940px;
-  margin: 2.5rem auto;
+  max-width: 960px;
+  margin: 2rem auto;
   width: 95%;
   position: relative;
+  z-index: 10;
 }
 
 /* Retro Titlebar */
@@ -55,6 +56,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
 }
 
 .mac-titlebar-title {
@@ -64,6 +66,10 @@ html, body {
   font-size: 0.95rem;
   letter-spacing: 0.5px;
   border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
 }
 
 .mac-controls {
@@ -129,6 +135,38 @@ html, body {
   background: var(--accent-yellow);
 }
 
+/* Classic Mac Menu Bar */
+.mac-menubar {
+  background: #fff;
+  border-bottom: 2px solid var(--border-color);
+  padding: 6px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.mac-menu-link {
+  color: #222;
+  text-decoration: none;
+  padding: 3px 8px;
+  border: 1.5px solid transparent;
+  transition: all 0.1s ease;
+}
+
+.mac-menu-link:hover {
+  background: var(--border-color);
+  color: #fff;
+}
+
+.mac-menu-link-active {
+  background: var(--border-color);
+  color: #fff;
+  border-color: var(--border-color);
+}
+
 /* Content Area */
 .mac-content {
   padding: 2rem 2.5rem;
@@ -163,6 +201,7 @@ html, body {
   border-radius: 50%;
   border: 1px solid var(--border-color);
   animation: pulse 1.5s infinite;
+  flex-shrink: 0;
 }
 
 @keyframes pulse {
@@ -178,7 +217,7 @@ html, body {
 }
 
 .hero-logo-frame {
-  max-width: 440px;
+  max-width: 420px;
   margin: 0 auto 1.5rem auto;
   border: 3px solid var(--border-color);
   box-shadow: 6px 6px 0px 0px var(--border-color);
@@ -191,15 +230,15 @@ html, body {
   font-weight: 700;
   line-height: 1.5;
   max-width: 680px;
-  margin: 0 auto 1.5rem auto;
+  margin: 0 auto 1.2rem auto;
 }
 
 .hero-subtext {
   font-size: 0.95rem;
   color: #333;
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 /* Spec Badges */
@@ -239,18 +278,55 @@ html, body {
   letter-spacing: 0.3px;
 }
 
+.retro-badge-orange {
+  background: var(--neon-orange);
+  color: #000;
+  font-size: 0.7rem;
+  padding: 1px 6px;
+  border: 1px solid var(--border-color);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* Section Heading */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 2.5rem 0 1rem 0;
+  padding-bottom: 6px;
+  border-bottom: 2px dashed var(--border-color);
+  flex-wrap: wrap;
+}
+
+.section-heading h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.section-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #fff;
+  border: 1.5px solid var(--border-color);
+  padding: 2px 8px;
+  box-shadow: 2px 2px 0px 0px var(--border-color);
+}
+
 /* Feature Grid */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin: 2.5rem 0;
+  gap: 1.35rem;
+  margin: 1.5rem 0 2.5rem 0;
 }
 
 .feature-card {
   background: #fff;
   border: 2.5px solid var(--border-color);
-  padding: 1.4rem;
+  padding: 1.35rem;
   box-shadow: 4px 4px 0px 0px var(--border-color);
   transition: transform 0.1s, box-shadow 0.1s;
 }
@@ -269,7 +345,7 @@ html, body {
 }
 
 .feature-card-header {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 0.6rem;
   display: flex;
@@ -278,23 +354,120 @@ html, body {
 }
 
 .feature-card-body {
-  font-size: 0.88rem;
-  line-height: 1.5;
+  font-size: 0.87rem;
+  line-height: 1.55;
   color: #222;
 }
 
-/* CTA Download Section */
+/* 3-Step Workflow Strip */
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.2rem 0 2.5rem 0;
+}
+
+.workflow-step {
+  background: #fff;
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0px 0px var(--border-color);
+  padding: 1.1rem;
+}
+
+.workflow-num {
+  display: inline-block;
+  background: var(--border-color);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  margin-bottom: 0.55rem;
+}
+
+.workflow-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.workflow-desc {
+  font-size: 0.83rem;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* Pricing Grid (Free vs Pro) */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.4rem;
+  margin: 1.2rem 0 2.5rem 0;
+}
+
+.pricing-card {
+  background: #fff;
+  border: 2.5px solid var(--border-color);
+  box-shadow: 5px 5px 0px 0px var(--border-color);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pricing-card-pro {
+  border-top: 5px solid var(--neon-orange);
+  background: #fffdf8;
+}
+
+.pricing-card-free {
+  border-top: 5px solid var(--neon-green);
+}
+
+.pricing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.pricing-tier {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.pricing-price {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  padding: 8px 10px;
+  background: #f3f3f3;
+  border: 1.5px solid var(--border-color);
+  line-height: 1.5;
+}
+
+.pricing-list {
+  list-style: none;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: #222;
+}
+
+.pricing-list li {
+  margin-bottom: 4px;
+}
+
+/* CTA Download Hub Section */
 .cta-container {
   text-align: center;
-  margin: 3rem 0 1.5rem 0;
-  padding: 2rem;
+  margin: 2.5rem 0 1.5rem 0;
+  padding: 2rem 1.5rem;
   background: #fff;
   border: 3px solid var(--border-color);
   box-shadow: 6px 6px 0px 0px var(--border-color);
 }
 
 .cta-title {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
@@ -303,26 +476,29 @@ html, body {
   font-size: 0.9rem;
   color: #444;
   margin-bottom: 1.5rem;
+  line-height: 1.5;
 }
 
-.btn-group {
-  display: flex;
-  justify-content: center;
-  gap: 1.2rem;
-  flex-wrap: wrap;
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.9rem;
+  max-width: 840px;
+  margin: 0 auto;
 }
 
 .retro-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 9px;
   background: var(--accent-yellow);
   color: #000;
   text-decoration: none;
   font-family: 'Courier Prime', monospace;
-  font-size: 1rem;
+  font-size: 0.92rem;
   font-weight: 700;
-  padding: 14px 24px;
+  padding: 13px 16px;
   border: 2.5px solid var(--border-color);
   box-shadow: 4px 4px 0px 0px var(--border-color);
   cursor: pointer;
@@ -340,11 +516,120 @@ html, body {
   box-shadow: 2px 2px 0px 0px var(--border-color);
 }
 
+.retro-btn-ios {
+  background: var(--neon-orange);
+  color: #000;
+}
+.retro-btn-ios:hover {
+  background: #ff922b;
+}
+
+.retro-btn-mac {
+  background: var(--accent-yellow);
+  color: #000;
+}
+
 .retro-btn-secondary {
   background: #fff;
 }
 .retro-btn-secondary:hover {
   background: #efefef;
+}
+
+.platform-btn-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.platform-btn-sub {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+
+/* Legal & Support Document Pages */
+.doc-header {
+  background: #fff;
+  border: 2.5px solid var(--border-color);
+  border-top: 5px solid var(--neon-green);
+  box-shadow: 4px 4px 0px 0px var(--border-color);
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.8rem;
+}
+
+.doc-header-orange {
+  border-top-color: var(--neon-orange);
+}
+
+.doc-header h1 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.doc-meta {
+  font-size: 0.82rem;
+  color: #444;
+  line-height: 1.5;
+}
+
+.doc-section {
+  background: #fff;
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0px 0px var(--border-color);
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.doc-section h2 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+  padding-bottom: 4px;
+  border-bottom: 1.5px dashed #ccc;
+}
+
+.doc-section p {
+  font-size: 0.89rem;
+  line-height: 1.68;
+  color: #222;
+  margin-bottom: 0.65rem;
+}
+
+.doc-section p:last-child {
+  margin-bottom: 0;
+}
+
+.doc-section ul,
+.doc-section ol {
+  padding-left: 1.3rem;
+  font-size: 0.88rem;
+  line-height: 1.68;
+  color: #222;
+  margin-bottom: 0.65rem;
+}
+
+.doc-section li {
+  margin-bottom: 0.35rem;
+}
+
+.doc-callout {
+  background: #f7f7f7;
+  border: 2px solid var(--border-color);
+  border-left: 5px solid var(--neon-green);
+  padding: 0.9rem 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  margin: 0.8rem 0;
+}
+
+.doc-callout-warn {
+  border-left-color: var(--neon-orange);
+  background: #fffaf3;
 }
 
 /* Modal */
@@ -399,11 +684,30 @@ html, body {
 /* Footer */
 .mac-footer {
   text-align: center;
-  padding: 1.5rem;
+  padding: 1.5rem 0 0.4rem 0;
   border-top: 2px dashed var(--border-color);
-  margin-top: 2rem;
+  margin-top: 2.2rem;
   font-size: 0.8rem;
   color: #555;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.footer-links a {
+  color: #111;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-links a:hover {
+  background: var(--accent-yellow);
 }
 
 /* Mascot Animations */
@@ -421,7 +725,7 @@ html, body {
 
 .mascot-left-1 {
   position: fixed;
-  left: 6%;
+  left: 5%;
   top: 22%;
   animation: floatLeft 5s ease-in-out infinite;
   z-index: 2;
@@ -431,7 +735,7 @@ html, body {
 
 .mascot-left-2 {
   position: fixed;
-  left: 8%;
+  left: 7%;
   top: 60%;
   animation: floatLeft 4.5s ease-in-out infinite reverse;
   z-index: 2;
@@ -441,7 +745,7 @@ html, body {
 
 .mascot-right-1 {
   position: fixed;
-  right: 6%;
+  right: 5%;
   top: 25%;
   animation: floatRight 5.5s ease-in-out infinite;
   z-index: 2;
@@ -451,7 +755,7 @@ html, body {
 
 .mascot-right-2 {
   position: fixed;
-  right: 7%;
+  right: 6%;
   top: 62%;
   animation: floatRight 6.5s ease-in-out infinite reverse;
   z-index: 2;
@@ -471,7 +775,7 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 1.5rem 0 0.5rem 0;
+  margin: 1.5rem 0 0.4rem 0;
 }
 
 .kofi-btn {
@@ -482,7 +786,7 @@ html, body {
   color: #ffffff;
   text-decoration: none;
   font-family: 'Courier Prime', monospace;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 700;
   padding: 10px 18px;
   border: 2.5px solid var(--border-color);
@@ -509,10 +813,13 @@ html, body {
     padding: 1.2rem;
   }
   .hero-tagline {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
+  }
+  .mac-titlebar-title {
+    font-size: 0.82rem;
+    padding: 2px 8px;
   }
   .retro-btn {
     width: 100%;
-    justify-content: center;
   }
 }
