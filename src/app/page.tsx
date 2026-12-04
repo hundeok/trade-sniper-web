@@ -5,15 +5,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import RetroShell from '@/components/RetroShell';
 import { useLang } from '@/lib/i18n';
+import releaseMeta from '@/lib/release-meta.json';
 
 // ============================================================================
-// 🚀 스토어 출시 / 공개 배포 링크 (URL을 채우면 즉시 실제 링크로 전환됩니다)
+// 🚀 스토어 출시 / 공개 배포 링크 (release-meta.json 자동 동기화)
 // ============================================================================
 const PLATFORM_LINKS = {
-  ios: '',     // 예: "https://apps.apple.com/app/id..."
-  android: '', // 예: "https://play.google.com/store/apps/details?id=..."
-  mac: '',     // 예: "/downloads/Trade_Sniper_macOS_Public.zip" (API 키 미포함 공개 빌드)
-  win: '',     // 예: "/downloads/Trade_Sniper_Windows.zip"
+  ios: '',     // App Store 출시 즉시 URL 입력 (예: "https://apps.apple.com/app/id...")
+  android: '', // Google Play 출시 즉시 URL 입력
+  mac: releaseMeta.mac.ready ? releaseMeta.mac.url : '',
+  win: releaseMeta.win.ready ? releaseMeta.win.url : '',
 };
 
 type PlatformKey = keyof typeof PLATFORM_LINKS;
@@ -465,65 +466,131 @@ export default function Home() {
         <p className="cta-desc">{cur.ctaDesc}</p>
 
         <div className="platform-grid">
-          {/* iOS App Store */}
+          {/* 1. macOS Desktop (LIVE · Apple Notarized) */}
+          <a
+            href={releaseMeta.mac.url}
+            className="store-btn store-btn-live-mac"
+            download
+          >
+            <div className="store-btn-left">
+              <div className="store-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#111111">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.07-1.86.95-2.94-1 .04-2.17.67-2.85 1.46-.59.69-1.11 1.8-1 2.86 1.12.09 2.24-.57 2.9-1.38z" />
+                </svg>
+              </div>
+              <div>
+                <span className="store-btn-eyebrow">
+                  {lang === 'en' ? 'DIRECT DOWNLOAD · APPLE SILICON' : '즉시 다운로드 · 애플 실리콘'}
+                </span>
+                <span className="store-btn-main">
+                  {lang === 'en' ? 'macOS Desktop' : 'macOS 데스크탑'}
+                </span>
+                <span className="store-btn-meta">
+                  {releaseMeta.version} · {releaseMeta.mac.sizeMB} · Notarized
+                </span>
+              </div>
+            </div>
+            <span className="store-pill store-pill-live">LIVE</span>
+          </a>
+
+          {/* 2. Windows x64 Desktop (LIVE · Portable ZIP) */}
+          <a
+            href={releaseMeta.win.url}
+            className="store-btn store-btn-live-win"
+            download
+          >
+            <div className="store-btn-left">
+              <div className="store-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <rect x="1" y="1" width="10.2" height="10.2" fill="#0078D4" />
+                  <rect x="12.8" y="1" width="10.2" height="10.2" fill="#0078D4" />
+                  <rect x="1" y="12.8" width="10.2" height="10.2" fill="#0078D4" />
+                  <rect x="12.8" y="12.8" width="10.2" height="10.2" fill="#0078D4" />
+                </svg>
+              </div>
+              <div>
+                <span className="store-btn-eyebrow">
+                  {lang === 'en' ? 'DIRECT DOWNLOAD · WIN 10/11 x64' : '즉시 다운로드 · 윈도우 x64'}
+                </span>
+                <span className="store-btn-main">
+                  {lang === 'en' ? 'Windows Desktop' : 'Windows 데스크탑'}
+                </span>
+                <span className="store-btn-meta">
+                  {releaseMeta.version} · {releaseMeta.win.sizeMB} · Portable ZIP
+                </span>
+              </div>
+            </div>
+            <span className="store-pill store-pill-live">LIVE</span>
+          </a>
+
+          {/* 3. Apple App Store (iOS) */}
           <button
             type="button"
-            className="retro-btn retro-btn-ios"
+            className="store-btn store-btn-ios"
             onClick={() => handlePlatformClick('ios')}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
-              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.07-1.86.95-2.94-1 .04-2.17.67-2.85 1.46-.59.69-1.11 1.8-1 2.86 1.12.09 2.24-.57 2.9-1.38z" />
-            </svg>
-            <span className="platform-btn-inner">
-              <span>{cur.iosLabel}</span>
-              <span className="platform-btn-sub">{cur.iosSub}</span>
-            </span>
+            <div className="store-btn-left">
+              <div className="store-icon-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+                  <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.63-.78 1.07-1.86.95-2.94-1 .04-2.17.67-2.85 1.46-.59.69-1.11 1.8-1 2.86 1.12.09 2.24-.57 2.9-1.38z" />
+                </svg>
+              </div>
+              <div>
+                <span className="store-btn-eyebrow">Download on the</span>
+                <span className="store-btn-main">App Store</span>
+                <span className="store-btn-meta">
+                  {lang === 'en' ? 'iPhone · SwiftUI Native' : 'iPhone · 네이티브 출시 임박'}
+                </span>
+              </div>
+            </div>
+            <span className="store-pill store-pill-beta">TESTFLIGHT</span>
           </button>
 
-          {/* Android Google Play */}
+          {/* 4. Google Play (Android) */}
           <button
             type="button"
-            className="retro-btn retro-btn-secondary"
+            className="store-btn store-btn-android"
             onClick={() => handlePlatformClick('android')}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
-              <path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .61.1.86.28l14.18 8.5c.71.43.71 1.47 0 1.9l-14.18 8.5c-.25.18-.55.28-.86.28-.83 0-1.5-.67-1.5-1.5z" />
-            </svg>
-            <span className="platform-btn-inner">
-              <span>{cur.androidLabel}</span>
-              <span className="platform-btn-sub">{cur.androidSub}</span>
-            </span>
+            <div className="store-btn-left">
+              <div className="store-icon-box" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <path d="M3.6 2.3C3.2 2.7 3 3.3 3 4.1v15.8c0 .8.2 1.4.6 1.8l.1.1 8.9-8.9v-.2L3.7 2.2l-.1.1z" fill="#4285F4" />
+                  <path d="M15.6 15.8l-3-3v-.2l3-3 .1.1 3.5 2c1 .6 1 1.5 0 2.1l-3.5 2-.1 0z" fill="#FBBC05" />
+                  <path d="M15.7 15.7L12.6 12.6 3.6 21.6c.3.4.9.4 1.6 0l10.5-5.9z" fill="#EA4335" />
+                  <path d="M15.7 9.5L5.2 3.6c-.7-.4-1.3-.3-1.6 0l9 9 3.1-3.1z" fill="#34A853" />
+                </svg>
+              </div>
+              <div>
+                <span className="store-btn-eyebrow">GET IT ON</span>
+                <span className="store-btn-main">Google Play</span>
+                <span className="store-btn-meta">
+                  {lang === 'en' ? 'Android · Kotlin Roadmap' : 'Android · 출시 예정'}
+                </span>
+              </div>
+            </div>
+            <span className="store-pill store-pill-soon">SOON</span>
           </button>
+        </div>
 
-          {/* macOS Desktop */}
-          <button
-            type="button"
-            className="retro-btn retro-btn-mac"
-            onClick={() => handlePlatformClick('mac')}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
-              <path d="M20 4H4c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h6v2H8v1h8v-1h-2v-2h6c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 13H4V6h16v11z" />
-            </svg>
-            <span className="platform-btn-inner">
-              <span>{cur.macLabel}</span>
-              <span className="platform-btn-sub">{cur.macSub}</span>
-            </span>
-          </button>
-
-          {/* Windows Desktop */}
-          <button
-            type="button"
-            className="retro-btn retro-btn-secondary"
-            onClick={() => handlePlatformClick('win')}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0 }}>
-              <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.95-1.8" />
-            </svg>
-            <span className="platform-btn-inner">
-              <span>{cur.winLabel}</span>
-              <span className="platform-btn-sub">{cur.winSub}</span>
-            </span>
-          </button>
+        {/* Release Integrity & Quick OS Run Note */}
+        <div className="release-meta-strip">
+          <div>
+            <strong>{releaseMeta.version}</strong> ({releaseMeta.releasedAt}) ·{' '}
+            {lang === 'en' ? 'Zero Embedded Credentials · ' : '내장 API 키 0% 클린 빌드 · '}
+            <a href={releaseMeta.checksumsUrl} target="_blank" rel="noopener noreferrer">
+              SHA256SUMS.txt
+            </a>{' '}
+            ·{' '}
+            <a href={releaseMeta.releasesUrl} target="_blank" rel="noopener noreferrer">
+              {lang === 'en' ? 'GitHub Releases ↗' : '전체 릴리즈 보기 ↗'}
+            </a>
+          </div>
+          <div style={{ marginTop: '3px', opacity: 0.85 }}>
+            {lang === 'en'
+              ? 'macOS: Apple Notarized (opens instantly). Windows: Unzip & run Trade Sniper.exe — if SmartScreen appears, click More info → Run anyway.'
+              : 'macOS: Apple 정식 공증 완료(경고 없이 즉시 실행) · Windows: 압축 해제 후 Trade Sniper.exe 실행 (SmartScreen 팝업 시 [추가 정보 → 실행])'}
+          </div>
         </div>
 
         {/* Ko-fi Support Link */}

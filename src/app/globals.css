@@ -481,10 +481,155 @@ html, body {
 
 .platform-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 0.9rem;
-  max-width: 840px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 780px;
   margin: 0 auto;
+}
+
+.store-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff;
+  color: #0d0d0d;
+  text-decoration: none;
+  font-family: 'Courier Prime', monospace;
+  padding: 14px 16px;
+  border: 2.5px solid var(--border-color);
+  box-shadow: 4px 4px 0px 0px var(--border-color);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+  text-align: left;
+  position: relative;
+}
+
+.store-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--border-color);
+}
+
+.store-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--border-color);
+}
+
+.store-btn-live-mac {
+  background: #fff8e1;
+  border-left: 6px solid var(--accent-yellow);
+}
+.store-btn-live-mac:hover {
+  background: #ffefc2;
+}
+
+.store-btn-live-win {
+  background: #f0f8ff;
+  border-left: 6px solid #0078d4;
+}
+.store-btn-live-win:hover {
+  background: #e1f1ff;
+}
+
+.store-btn-ios {
+  background: #111111;
+  color: #ffffff;
+  border-left: 6px solid var(--neon-orange);
+}
+.store-btn-ios:hover {
+  background: #1f1f1f;
+}
+
+.store-btn-android {
+  background: #ffffff;
+  color: #111111;
+  border-left: 6px solid var(--neon-green);
+}
+.store-btn-android:hover {
+  background: #f5f5f5;
+}
+
+.store-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.store-icon-box {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.store-btn-eyebrow {
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+.store-btn-main {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.store-btn-meta {
+  display: block;
+  font-size: 0.72rem;
+  opacity: 0.8;
+  margin-top: 2px;
+}
+
+.store-pill {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border: 1.5px solid var(--border-color);
+  flex-shrink: 0;
+  letter-spacing: 0.4px;
+}
+
+.store-pill-live {
+  background: var(--neon-green);
+  color: #000;
+}
+
+.store-pill-beta {
+  background: var(--neon-orange);
+  color: #000;
+  border-color: #000;
+}
+
+.store-pill-soon {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.release-meta-strip {
+  max-width: 780px;
+  margin: 1.15rem auto 0 auto;
+  background: #f5f5f5;
+  border: 1.5px dashed var(--border-color);
+  padding: 9px 12px;
+  font-size: 0.77rem;
+  color: #333;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.release-meta-strip a {
+  color: #000;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .retro-btn {
@@ -514,41 +659,6 @@ html, body {
 .retro-btn:active {
   transform: translate(2px, 2px);
   box-shadow: 2px 2px 0px 0px var(--border-color);
-}
-
-.retro-btn-ios {
-  background: var(--neon-orange);
-  color: #000;
-}
-.retro-btn-ios:hover {
-  background: #ff922b;
-}
-
-.retro-btn-mac {
-  background: var(--accent-yellow);
-  color: #000;
-}
-
-.retro-btn-secondary {
-  background: #fff;
-}
-.retro-btn-secondary:hover {
-  background: #efefef;
-}
-
-.platform-btn-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  line-height: 1.2;
-}
-
-.platform-btn-sub {
-  font-size: 0.7rem;
-  font-weight: 700;
-  opacity: 0.78;
-  margin-top: 2px;
 }
 
 /* Legal & Support Document Pages */
@@ -808,7 +918,7 @@ html, body {
 }
 
 /* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .mac-content {
     padding: 1.2rem;
   }
@@ -818,6 +928,9 @@ html, body {
   .mac-titlebar-title {
     font-size: 0.82rem;
     padding: 2px 8px;
+  }
+  .platform-grid {
+    grid-template-columns: 1fr;
   }
   .retro-btn {
     width: 100%;

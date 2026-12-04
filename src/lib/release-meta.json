@@ -1,0 +1,20 @@
+{
+  "version": "v2.0.0",
+  "releasedAt": "2026-12-04",
+  "releasesUrl": "https://github.com/hundeok/trade-sniper-web/releases/latest",
+  "checksumsUrl": "https://github.com/hundeok/trade-sniper-web/releases/latest/download/SHA256SUMS.txt",
+  "mac": {
+    "ready": true,
+    "filename": "Trade-Sniper-mac.zip",
+    "sizeMB": "18.2 MB",
+    "sha256": "5572089bb3270d178d3da64a8932e137ae5b99c86fda8d7c63b41b03961931e2",
+    "url": "https://github.com/hundeok/trade-sniper-web/releases/latest/download/Trade-Sniper-mac.zip"
+  },
+  "win": {
+    "ready": true,
+    "filename": "Trade-Sniper-win.zip",
+    "sizeMB": "21.9 MB",
+    "sha256": "58a4db961da7aa4c7e6795e421d1d485a851e9bc0507b9a573701d38e7912875",
+    "url": "https://github.com/hundeok/trade-sniper-web/releases/latest/download/Trade-Sniper-win.zip"
+  }
+}
